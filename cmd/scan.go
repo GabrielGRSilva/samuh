@@ -67,9 +67,7 @@ func runScan(cmd *cobra.Command, args []string) {
 	minSev := parseSeverity(sevStr)
 
 	const maxFileSizeCap = 10 * 1024 * 1024
-	if maxSize > maxFileSizeCap {
-		maxSize = maxFileSizeCap
-	}
+	maxSize = min(maxSize, maxFileSizeCap)
 	if maxSize <= 0 {
 		maxSize = 1048576
 	}

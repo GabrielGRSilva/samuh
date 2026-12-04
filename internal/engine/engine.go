@@ -78,9 +78,7 @@ func (e *Engine) Run(ctx context.Context) (*rules.ScanReport, error) {
 	var mu sync.Mutex
 
 	numWorkers := runtime.NumCPU()
-	if numWorkers < 1 {
-		numWorkers = 1
-	}
+	numWorkers = max(numWorkers, 1)
 
 	fileChan := make(chan *analyzer.FileContext, len(files))
 	for _, f := range files {
@@ -90,9 +88,7 @@ func (e *Engine) Run(ctx context.Context) (*rules.ScanReport, error) {
 
 	var wg sync.WaitGroup
 	for i := 0; i < numWorkers; i++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			for fc := range fileChan {
 				select {
 				case <-ctx.Done():
@@ -118,7 +114,7 @@ func (e *Engine) Run(ctx context.Context) (*rules.ScanReport, error) {
 					}
 				}
 			}
-		}()
+		})
 	}
 
 	wg.Wait()
