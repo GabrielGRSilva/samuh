@@ -96,9 +96,7 @@ func (s *Scanner) DiscoverFiles(ctx context.Context) ([]*analyzer.FileContext, e
 		}
 
 		checkLen := len(fullContent)
-		if checkLen > 512 {
-			checkLen = 512
-		}
+		checkLen = min(checkLen, 512)
 
 		if util.IsBinaryFile(fullContent[:checkLen]) {
 			return nil

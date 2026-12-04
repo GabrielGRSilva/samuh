@@ -49,13 +49,9 @@ func (a *PHPAnalyzer) Analyze(ctx context.Context, file analyzer.FileContext) ([
 
 				// Snippet includes one line of context on each side.
 				snippetStart := i - 1
-				if snippetStart < 0 {
-					snippetStart = 0
-				}
+				snippetStart = max(snippetStart, 0)
 				snippetEnd := i + 2
-				if snippetEnd > len(file.Lines) {
-					snippetEnd = len(file.Lines)
-				}
+				snippetEnd = min(snippetEnd, len(file.Lines))
 				snippetLines := file.Lines[snippetStart:snippetEnd]
 				snippet := strings.Join(snippetLines, "\n")
 

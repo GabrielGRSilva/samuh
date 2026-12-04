@@ -76,14 +76,10 @@ func GetSnippet(lines []string, line int, context int) string {
 	}
 
 	start := line - 1 - context
-	if start < 0 {
-		start = 0
-	}
+	start = max(start, 0)
 
 	end := line - 1 + context
-	if end >= len(lines) {
-		end = len(lines) - 1
-	}
+	end = min(end, len(lines)-1)
 
 	var snippet []string
 	for i := start; i <= end; i++ {
